@@ -7,12 +7,13 @@ class Solution {
     public void moveZeroes(int[] nums) {
         int i = 0, j = 0;
         while(j < nums.length) {
-            if(nums[j] == 0) j++;
-            else {
-                swap(nums, i, j);
+            if(nums[j] != 0) {
+                if(i != j) {
+                    swap(nums, i, j);
+                }
                 i++;
-                j++;
             }
+            j++;
         }
     }
 }

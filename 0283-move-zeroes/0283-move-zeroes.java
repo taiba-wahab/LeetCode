@@ -5,23 +5,13 @@ class Solution {
         nums[j] = temp;
     }
     public void moveZeroes(int[] nums) {
-        int j = 0;
-        int i = 0;
-        if(nums.length == 1) return;
-        while(i < nums.length && j < nums.length) {
-            if(nums[j] == 0) {
-                while(j < nums.length && nums[j] == 0) {
-                    j++;
-                }
-            }
+        int i = 0, j = 0;
+        while(j < nums.length) {
+            if(nums[j] == 0) j++;
             else {
+                swap(nums, i, j);
                 i++;
                 j++;
-            }
-            if(j < nums.length && nums[j] != 0 && nums[i] == 0) {
-                swap(nums, i ,j);
-                i++;
-                // j++;
             }
         }
     }

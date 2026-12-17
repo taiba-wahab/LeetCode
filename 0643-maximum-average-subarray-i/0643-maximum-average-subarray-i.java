@@ -5,14 +5,10 @@ class Solution {
         double maxAvg = Double.NEGATIVE_INFINITY;
         int sum = 0;
         while(r < nums.length) {
-            if((r - l + 1) <= k) {
-                while((r - l + 1) <= k) {
-                    sum += nums[r];
-                    r++;
-                }
-            }
-            if((r - l + 1) > k) {
-                maxAvg = maxAvg > ((double) sum / k) ? maxAvg : ((double) sum / k);
+            sum += nums[r];
+            r++;
+            if(r - l == k) {
+                maxAvg = Math.max(maxAvg, (double) sum / k);
                 sum -= nums[l];
                 l++;
             }
